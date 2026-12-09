@@ -1,65 +1,26 @@
 # Sistema de Gestión de E-commerce en Go
+Proyecto académico individual — Emilio Tinajero, Universidad Internacional del Ecuador (UIDE), Programación Orientada a Objetos 1.
 
-Proyecto académico de la asignatura **Programación Estructurada y Funcional 2**, de la **Universidad Internacional del Ecuador (UIDE)**.
-
-## Objetivo
-
-Planificar y desarrollar una aplicación de consola en **Go (Golang)** para administrar productos, controlar existencias y simular operaciones de compra, aplicando principios de programación funcional.
-
-## Estado del proyecto
-
-**Etapa 1: planeación y configuración inicial del repositorio.** La lógica de negocio aún no está implementada.
-
-## Módulos previstos
-
-| Módulo | Responsabilidad |
-| --- | --- |
-| Productos | Registrar, consultar, buscar y actualizar artículos |
-| Inventario | Consultar y validar existencias |
-| Carrito | Agregar y retirar artículos; calcular subtotales y total |
-| Pedidos | Validar compras, generar resúmenes y registrar pedidos |
-
-## Enfoque de desarrollo
-
-- Lenguaje: **Go**.
-- Interfaz: **consola**.
-- Datos: archivos locales **JSON**.
-- Principios: funciones puras para cálculos y validaciones, y separación de las operaciones de entrada/salida.
-- Dependencias previstas: biblioteca estándar de Go; sin paquetes de terceros en la primera versión.
-
-## Estructura
-
-```text
-gestion-ecommerce-go/
-├── go.mod
-├── main.go
-├── internal/
-│   ├── productos/productos.go
-│   ├── inventario/inventario.go
-│   ├── carrito/carrito.go
-│   └── pedidos/pedidos.go
-├── datos/
-│   ├── productos.json
-│   └── pedidos.json
-├── docs/README.md
-├── README.md
-└── .gitignore
-```
-
-## Ejecución de la estructura inicial
-
-Con Go instalado, desde la raíz del repositorio:
+## Ejecución
+Desde la raíz del repositorio, con Go 1.22 o superior:
 
 ```bash
 go run .
+go test ./...
 ```
 
-Por ahora solo se muestra un mensaje de inicio; los módulos se desarrollarán en una fase posterior.
+## Módulos y estructuras
+- `productos`: `Producto` y `Catalogo`, registro, búsqueda, listado y actualización. `Registro` es la representación JSON.
+- `inventario`: consulta, validación y modificación de stock; `ErrorStockInsuficiente` implementa `error`.
+- `carrito`: `Carrito` e `Item`, selección de productos y cálculo de subtotales y total.
+- `pedidos`: `Pedido`, validación, generación y registro de compras. Contiene un slice de `carrito.Item`.
+- `main.go`: menú, entrada de datos, persistencia y la interfaz `Resumible`, implementada implícitamente por `Producto`, `Item` y `Pedido`.
+
+## Aplicación académica
+Unidad 1: funciones, condicionales, ciclos y switch. Unidad 2: arrays para el menú, slices, append, make, copy, len, range, structs, funciones constructoras y receptores por valor y por puntero. Unidad 3: campos no exportados, getters, setters con validación, errors.New, fmt.Errorf, errors.As, error personalizado e interfaces con polimorfismo. Los precios se almacenan como centavos enteros. El carrito es temporal; el catálogo y los pedidos se guardan en archivos JSON locales. Se conserva el precio capturado al agregar un producto al carrito.
 
 ## Alcance
+Simulación por consola, sin dependencias externas, pagos, cuentas ni servicios web. Los archivos JSON se guardan por separado, no constituyen una transacción atómica frente a fallos de escritura. No editar los JSON mientras el programa está ejecutándose.
 
-No se incluyen pagos reales, autenticación avanzada, plataforma web ni gestión de envíos reales.
-
-## Autoría
-
-Proyecto desarrollado individualmente con fines académicos.
+## Documentación
+Consultar `docs/README.md` para el guion de comprobación. Material de las unidades 1, 2 y 3 de la asignatura y [documentación de Go](https://go.dev/doc/).

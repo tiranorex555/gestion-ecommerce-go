@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": 1,
+    "nombre": "teclado",
+    "descripcion": "Teclado mecánico USB",
+    "precio_centavos": 2550,
+    "stock": 8
+  }
+]
