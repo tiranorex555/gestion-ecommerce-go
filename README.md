@@ -177,7 +177,11 @@ El sistema integra las cuatro unidades y demuestra que una arquitectura modular 
 
 ## Autoría y apoyo tecnológico
 
-Proyecto académico individual. La planificación, alcance y decisiones de diseño fueron definidos por el estudiante con apoyo de inteligencia artificial, que también intervino en la generación del código y organización de la documentación. La configuración del ambiente, las pruebas funcionales en Windows y la publicación del código fueron realizadas por el estudiante. Este apoyo no constituye una funcionalidad del sistema.
+Este proyecto académico individual forma parte de mi formación en Ingeniería en Sistemas de Información en la Universidad Internacional del Ecuador (UIDE).
+
+Durante el desarrollo del proyecto, utilicé herramientas de inteligencia artificial como apoyo para comprender y reforzar los conceptos estudiados antes de aplicarlos. También recibí asistencia durante el desarrollo, en la organización y revisión del informe académico y en la actualización de la documentación del repositorio, incluyendo los archivos README.
+
+La planificación, las decisiones de diseño, la configuración del entorno de desarrollo, la ejecución de las pruebas, la comprobación de los resultados y la publicación del proyecto estuvieron bajo mi responsabilidad.
 
 ## Referencias y recursos
 
