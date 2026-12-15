@@ -128,6 +128,14 @@ El proyecto integra programación funcional, estructuras de datos, encapsulació
 
 La documentación personal, las notas aclaratorias y los videos de entrega no forman parte de esta carpeta pública.
 
+## Autoría y apoyo tecnológico
+
+Este proyecto académico individual forma parte de mi formación en Ingeniería en Sistemas de Información en la Universidad Internacional del Ecuador (UIDE).
+
+Durante el desarrollo del proyecto, utilicé herramientas de inteligencia artificial como apoyo para comprender y reforzar los conceptos estudiados antes de aplicarlos. También recibí asistencia durante el desarrollo, en la organización y revisión del informe académico y en la actualización de la documentación del repositorio, incluyendo los archivos README.
+
+La planificación, las decisiones de diseño, la configuración del entorno de desarrollo, la ejecución de las pruebas, la comprobación de los resultados y la publicación del proyecto estuvieron bajo mi responsabilidad.
+
 ## Recursos académicos
 
 - Material de las unidades 1, 2, 3 y 4 de la asignatura.
