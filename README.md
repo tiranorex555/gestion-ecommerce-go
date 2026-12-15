@@ -161,6 +161,21 @@ Requisito: Go 1.22 o superior. Ejecutar desde la raíz del repositorio.
 
 **Pruebas:** `go test -v ./...` y `go vet ./...`.
 
+## Cumplimiento de los requerimientos académicos
+
+La integración final comprende las cuatro unidades, desde la semana 1 hasta la semana 8, conforme a las instrucciones del proyecto integrador.
+
+| Etapa | Requerimiento | Evidencia en el proyecto |
+| --- | --- | --- |
+| Unidad 1 — semanas 1 y 2 | Selección, objetivos, módulos, paquetes y programación funcional | Planificación del sistema de E-commerce; cuatro módulos internos y biblioteca estándar de Go. |
+| Unidad 2 — semanas 3 y 4 | Codificación, identificación de estructuras y avance funcional | Structs, arrays, slices, métodos, constructores y punteros en los paquetes internos. |
+| Unidad 3 — semanas 5 y 6 | Encapsulación, manejo de errores, interfaces y documentación del código | Campos no exportados, validaciones, errores personalizados y contrato Resumible; documentación de las operaciones. |
+| Unidad 4 — semanas 7 y 8 | Generación de servicios web e integración del producto final | Once operaciones REST en cmd/api, serialización JSON, concurrencia y pruebas. |
+| Semana 8 — entrega | Proyecto completo en GitHub | Código de las cuatro unidades y documentación académica integrada en la rama main. |
+| Mejora adicional | Demostración del potencial de evolución | Interfaz web local Nexcode Commerce, con cinco vistas verificadas visualmente. |
+
+El proyecto es individual y concluye con la entrega académica. Las capturas de las pruebas se reservan para el informe de entrega universitaria; el repositorio conserva el código, las tablas y la documentación textual.
+
 ## Alcance y limitaciones
 
 Simulación académica local. No incluye autenticación, pagos reales, gestión de envíos ni separación de cuentas. El carrito es compartido y temporal. Los archivos JSON son independientes y no constituyen una transacción atómica conjunta. No ejecutar simultáneamente la consola y la API sobre los mismos archivos. No exponer este prototipo a Internet como un servicio de producción.
