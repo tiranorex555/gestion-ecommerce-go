@@ -89,7 +89,7 @@ func menu(opciones []string) {
 	for i, o := range opciones {
 		fmt.Printf("%d. %s\n", i+1, o)
 	}
-	fmt.Println("0. Volver / Salir")
+	fmt.Println("0. 🚪 Volver / Salir")
 }
 func seleccionar(c *productos.Catalogo) (*productos.Producto, error) {
 	id, e := entero("ID: ")
@@ -100,7 +100,7 @@ func seleccionar(c *productos.Catalogo) (*productos.Producto, error) {
 }
 func productosMenu(c *productos.Catalogo) error {
 	menu([]string{"Registrar producto", "Listar productos", "Buscar producto", "Actualizar producto"})
-	switch leer("Opción: ") {
+	switch leer("🦖 Selecciona una opción: ") {
 	case "0":
 		return nil
 	case "1":
@@ -131,7 +131,7 @@ func productosMenu(c *productos.Catalogo) error {
 			mostrar(p)
 		}
 		if len(c.ListarProductos()) == 0 {
-			fmt.Println("Catálogo vacío")
+			fmt.Println("📦 Catálogo vacío")
 		}
 	case "3":
 		p, e := seleccionar(c)
@@ -161,7 +161,7 @@ func productosMenu(c *productos.Catalogo) error {
 }
 func inventarioMenu(c *productos.Catalogo) error {
 	menu([]string{"Consultar stock", "Actualizar stock"})
-	o := leer("Opción: ")
+	o := leer("🦖 Selecciona una opción: ")
 	if o == "0" {
 		return nil
 	}
@@ -189,11 +189,11 @@ func verCarrito(c *carrito.Carrito) {
 	for _, i := range c.Items() {
 		mostrar(i)
 	}
-	fmt.Printf("Total: $%.2f\n", float64(c.CalcularTotal())/100)
+	fmt.Printf("💰 Total: $%.2f\n", float64(c.CalcularTotal())/100)
 }
 func carritoMenu(c *productos.Catalogo, k *carrito.Carrito) error {
 	menu([]string{"Agregar producto", "Eliminar producto", "Modificar cantidad", "Ver carrito"})
-	o := leer("Opción: ")
+	o := leer("🦖 Selecciona una opción: ")
 	switch o {
 	case "0":
 		return nil
@@ -225,7 +225,7 @@ func carritoMenu(c *productos.Catalogo, k *carrito.Carrito) error {
 }
 func pedidosMenu(c *productos.Catalogo, k *carrito.Carrito, h *[]pedidos.Pedido) error {
 	menu([]string{"Confirmar compra", "Historial de pedidos"})
-	switch leer("Opción: ") {
+	switch leer("🦖 Selecciona una opción: ") {
 	case "0":
 		return nil
 	case "1":
@@ -261,7 +261,7 @@ func pedidosMenu(c *productos.Catalogo, k *carrito.Carrito, h *[]pedidos.Pedido)
 			}
 		}
 		if len(*h) == 0 {
-			fmt.Println("Sin pedidos")
+			fmt.Println("📋 Sin pedidos")
 		}
 		return nil
 	default:
@@ -295,12 +295,12 @@ func main() {
 		fmt.Println("Error cargando pedidos:", e)
 		return
 	}
-	opciones := [...]string{"Gestión de productos", "Gestión de inventario", "Carrito de compras", "Gestión de pedidos"}
+	opciones := [...]string{"📦 Gestión de productos", "🏬 Gestión de inventario", "🛒 Carrito de compras", "📋 Gestión de pedidos"}
 	for {
-		fmt.Println("\n=== SISTEMA DE GESTIÓN E-COMMERCE ===")
+		fmt.Println("\n══════════ 🦖 NEXCODE COMMERCE ══════════")
 		menu(opciones[:])
 		var e error
-		switch leer("Opción: ") {
+		switch leer("🦖 Selecciona una opción: ") {
 		case "0":
 			return
 		case "1":
@@ -317,9 +317,9 @@ func main() {
 		if e != nil {
 			var stock inventario.ErrorStockInsuficiente
 			if errors.As(e, &stock) {
-				fmt.Printf("Error de inventario: %s\n", stock.Error())
+				fmt.Printf("⚠️ Error de inventario: %s\n", stock.Error())
 			} else {
-				fmt.Println("Error:", e)
+				fmt.Println("❌ Error:", e)
 			}
 		}
 	}

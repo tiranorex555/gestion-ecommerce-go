@@ -1,7 +1,5 @@
 # Documentación académica
 
-Esta carpeta se utiliza para organizar la documentación de la Etapa 1 y los avances posteriores del Sistema de Gestión de E-commerce en Go.
-
 **Universidad Internacional del Ecuador (UIDE)**  
 Asignatura: Programación Orientada a Objetos 1
 
@@ -37,9 +35,7 @@ El desarrollo conserva los cuatro módulos definidos inicialmente e incorpora lo
 
 El catálogo proporciona los productos disponibles. El inventario valida las cantidades solicitadas y el carrito conserva los artículos seleccionados. Al confirmar una compra se verifican las existencias, se genera el pedido y se actualiza el inventario. Los productos y pedidos se almacenan en archivos JSON locales.
 
-## Validación del desarrollo
-
-Comprobaciones efectuadas en Windows el 8 de diciembre de 2026:
+### Validación del desarrollo — 8 de diciembre de 2026
 
 | Caso | Resultado observado |
 | --- | --- |
@@ -55,18 +51,85 @@ Comprobaciones efectuadas en Windows el 8 de diciembre de 2026:
 
 Estas comprobaciones evidencian el funcionamiento del flujo principal, sin constituir una cobertura exhaustiva de todas las operaciones.
 
+## Etapa 3. Integración final — Unidad 4
+
+La API reutiliza los cuatro paquetes internos mediante `cmd/api`, conservando la aplicación de consola. Se implementan once operaciones REST, tres más que el mínimo de la actividad.
+
+### Concurrencia y sincronización
+
+El servidor HTTP atiende solicitudes concurrentes. La estructura `API` protege el catálogo, carrito e historial mediante `sync.RWMutex`: las consultas usan bloqueos de lectura y las modificaciones bloqueos exclusivos. En la confirmación del pedido, dos goroutines serializan las representaciones de productos y pedidos mediante `json.MarshalIndent`; un canal transporta los resultados y `sync.WaitGroup` coordina su cierre. Se comprueban los resultados antes de iniciar la escritura.
+
+### Serialización y errores
+
+`json.Marshal`, `json.Unmarshal`, `json.MarshalIndent` y `json.NewDecoder` permiten intercambiar y almacenar información. La API valida identificadores, existencias, campos desconocidos y tamaño de solicitudes. Utiliza respuestas HTTP 200, 201, 400, 404, 409 y 500 según corresponda. El registro público `productos.Registro` permite representar datos sin abandonar la encapsulación del dominio.
+
+### Servicios implementados
+
+| Método | Ruta | Función del sistema |
+| --- | --- | --- |
+| GET | `/productos` | Listar catálogo |
+| POST | `/productos` | Registrar producto |
+| GET | `/productos/{id}` | Buscar producto |
+| PUT | `/productos/{id}` | Actualizar datos |
+| GET | `/inventario/{id}` | Consultar stock |
+| PUT | `/inventario/{id}` | Actualizar stock |
+| GET | `/carrito` | Consultar artículos y total |
+| POST | `/carrito/items` | Agregar artículo |
+| DELETE | `/carrito/items/{id}` | Retirar artículo |
+| GET | `/pedidos` | Consultar historial |
+| POST | `/pedidos` | Confirmar compra |
+
+### Testing y validación — 14 de diciembre de 2026
+
+Las pruebas automatizadas emplean `testing` y `net/http/httptest`. En Windows se comprobó la compilación, las pruebas y el análisis estático antes de añadir el frontend. La validación manual utilizó navegador y curl.
+
+| Caso | Resultado observado |
+| --- | --- |
+| Consultas HTTP | Catálogo, producto individual, stock, carrito e historial accesibles. |
+| Creación de pedido | Dos teclados por USD 51,00; respuesta 201; stock de 8 a 6. |
+| Registro | Monitor de USD 150,00, 10 unidades. |
+| Actualización | Monitor Gamer de USD 180,00, 15 unidades. |
+| Eliminación de artículo | Carrito vacío y total cero. |
+| Reinicio del servidor | Tres productos, tres pedidos y USD 177,00 en ventas simuladas conservados. |
+| Concurrencia | Prueba automatizada superada. |
+
+Las cifras corresponden al estado local durante las pruebas, no necesariamente a los archivos iniciales publicados. No se afirma cobertura total ni ejecución del detector de carreras.
+
+## Mejora adicional: interfaz Nexcode Commerce
+
+La consola incorpora una identidad visual T-Rex y puede compilarse como ejecutable independiente. La interfaz web local, desarrollada con HTML, CSS y JavaScript, consume la API mediante el servidor de `cmd/web`. Sus cinco vistas —panel general, productos, inventario, carrito y pedidos— se comprobaron visualmente con datos reales del prototipo. El panel permite observar el inventario y las ventas simuladas. La interfaz no sustituye los paquetes de negocio.
+
+## Cronograma académico
+
+| Semana | Unidad | Actividad |
+| --- | --- | --- |
+| 1 | 1 | Selección y delimitación del sistema. |
+| 2 | 1 | Planificación de módulos, funciones y paquetes. |
+| 3 | 2 | Codificación y estructuras. |
+| 4 | 2 | Métodos, constructores y punteros. |
+| 5 | 3 | Encapsulación e interfaces. |
+| 6 | 3 | Validaciones, persistencia y comprobaciones. |
+| 7 | 4 | Diseño de servicios REST y concurrencia. |
+| 8 | 4 | Integración, pruebas, interfaz y entrega. |
+
+Distribución académica reconstruida a partir de las etapas del proyecto.
+
 ## Alcance y limitaciones
 
-El proyecto se limita a una simulación académica por consola. No contempla pagos reales, autenticación, envíos ni servicios web. Los archivos JSON se almacenan por separado, sin garantías de atomicidad conjunta ante fallos de escritura.
+Simulación académica local. No contempla pagos reales, autenticación ni envíos. El carrito es temporal y compartido; los archivos JSON se almacenan por separado. La API utiliza archivos temporales y una compensación ante determinados errores de escritura, sin garantizar atomicidad conjunta. No se debe ejecutar la consola y la API simultáneamente sobre los mismos datos ni exponer el prototipo a Internet.
+
+## Visualización del futuro
+
+Hipotéticamente, el sistema podría evolucionar hacia una interfaz comercial más limpia, amigable y accesible, inspirada en la experiencia de compra de Amazon. Podría incorporar cuentas, inicio y cierre de sesión, recuperación de contraseñas, protección de credenciales, sesiones seguras, roles y permisos, catálogo visual, base de datos, pagos y seguimiento de pedidos. Estas propuestas quedan exclusivamente como proyección escrita; no existe compromiso de continuar el desarrollo después de la entrega académica.
 
 ## Conclusión
 
-El desarrollo da continuidad a la planificación inicial e integra los conceptos de programación funcional, estructuras de datos, encapsulación, interfaces y manejo de errores en una aplicación modular.
+El proyecto integra programación funcional, estructuras de datos, encapsulación, interfaces, errores, concurrencia, serialización y servicios web. La incorporación de una interfaz conectada demuestra las posibilidades de evolución de la arquitectura original sin ampliar el alcance más allá de la demostración académica.
 
 La documentación personal, las notas aclaratorias y los videos de entrega no forman parte de esta carpeta pública.
 
 ## Recursos académicos
 
-- Material de las unidades 1, 2 y 3 de la asignatura.
+- Material de las unidades 1, 2, 3 y 4 de la asignatura.
 - [Documentación oficial de Go](https://go.dev/doc/).
 - [Presentación general y referencias del proyecto](../README.md).
